@@ -3,7 +3,7 @@
 ## Table of Contents
 
 - [Overview](#overview)
-- [How to Build and Test](#how-to-build-and-test)
+- [How to build and test](#how-to-build-and-test)
 - [Authentication tokens](#authentication-tokens)
 - [API](#api)
 - [Scopes](#scopes)
@@ -50,7 +50,13 @@ Run the tests and test coverage report:
 sbt clean coverage test it/test coverageReport
 ```
 
-The test coverage report will be available in `target/scala-3.3.6/scoverage-report/index.html`.
+Alternatively, run the `run_all_tests.sh` script:
+```shell
+./run_all_tests.sh
+```
+
+The test coverage report will be available in `target/scala-3.3.6/scoverage-report/index.html`. The build fails if
+statement coverage drops below 79%.
 
 Run the service in Service Manager; if you want live endpoints, then start the dependencies with:
 ```shell
@@ -86,15 +92,13 @@ Note, the `/userinfo` endpoint is an external API endpoint. This endpoint requir
 ## API
 
 | Method | HMRC API Platform Path | Internal Path | Description                                                                                                          |
-|--------|------------------------|---------------|---------------------------------------------------------------------------------------------------------------------|
+|--------|------------------------|---------------|----------------------------------------------------------------------------------------------------------------------|
 | GET    | /userinfo              | /             | Returns information about an End-User as requested in the openid scopes as documented in the published API document. |
 | POST   | /userinfo              | /             | Returns information about an End-User as requested in the openid scopes as documented in the published API document. |
 
 <a name="scopes"></a>
 
 ## Scopes
-
-Only the GET method is supported.
 
 Access to user information is controlled through scopes. Each access token (OAuth 2.0 Bearer Token) is associated with a
 set of scopes at login.

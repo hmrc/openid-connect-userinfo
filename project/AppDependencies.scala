@@ -4,17 +4,17 @@ import sbt._
 
 object AppDependencies {
 
-  private val bootstrapPlayVersion = "10.8.0"
+  private val bootstrapPlayVersion = "10.9.0"
 
   private val compile: Seq[ModuleID] = Seq(
     ws,
-    "uk.gov.hmrc" %% "bootstrap-backend-play-30" % bootstrapPlayVersion,// cross(CrossVersion.for3Use2_13),
-    "uk.gov.hmrc" %% "domain-play-30"                    % "13.0.0",// cross(CrossVersion.for3Use2_13),
+    "uk.gov.hmrc" %% "bootstrap-backend-play-30" % bootstrapPlayVersion,
+    "uk.gov.hmrc" %% "domain-play-30"            % "13.0.0"
   )
 
   private val test: Seq[ModuleID] = Seq(
-    "com.github.java-json-tools" % "json-schema-validator"    % "2.2.14"   % Test,
-    "uk.gov.hmrc"                %% "bootstrap-test-play-30"  % bootstrapPlayVersion    % Test,// cross(CrossVersion.for3Use2_13)
+    "com.github.java-json-tools" % "json-schema-validator"  % "2.2.14"             % Test,
+    "uk.gov.hmrc"               %% "bootstrap-test-play-30" % bootstrapPlayVersion % Test
   )
 
   def apply(): Seq[ModuleID] = compile ++ test
